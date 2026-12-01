@@ -1,0 +1,65 @@
+/* ===================== ConfirmDialog ===================== */
+.cdlg {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-modal);
+  display: grid;
+  place-items: center;
+  padding: 1.25rem;
+}
+.cdlg__scrim {
+  position: absolute;
+  inset: 0;
+  background: oklch(0.22 0.012 75 / 0.45);
+  backdrop-filter: blur(2px);
+  animation: cdlg-fade 0.2s var(--ease-out);
+}
+.cdlg__panel {
+  position: relative;
+  width: 100%;
+  max-width: 420px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  box-shadow: var(--sh-xl);
+  padding: clamp(1.5rem, 4vw, 2.25rem);
+  text-align: center;
+  /* modal: escala desde el centro */
+  transform-origin: center;
+  animation: cdlg-in 0.22s var(--ease-out);
+}
+@keyframes cdlg-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes cdlg-in { from { opacity: 0; transform: scale(0.96); } to { opacity: 1; transform: scale(1); } }
+
+.cdlg__icon {
+  width: 60px; height: 60px;
+  margin: 0 auto 1.1rem;
+  display: grid; place-items: center;
+  border-radius: 50%;
+  font-size: 1.5rem;
+}
+.cdlg__icon--danger { background: var(--danger-tint); color: var(--danger); }
+.cdlg__icon--brand { background: var(--brand-tint); color: var(--brand); }
+
+.cdlg__title { font-size: var(--step-2); letter-spacing: -0.02em; margin-bottom: 0.5rem; }
+.cdlg__msg { color: var(--text-soft); font-size: var(--step-0); line-height: 1.55; margin-bottom: 1.75rem; }
+
+.cdlg__actions { display: flex; gap: 0.75rem; }
+.cdlg__btn {
+  flex: 1;
+  padding: 0.85rem 1.25rem;
+  font-weight: 600; font-size: var(--step-0);
+  border-radius: var(--r-pill);
+  transition: background var(--t-hover) var(--ease-out), box-shadow var(--t-hover) var(--ease-out), transform var(--t-press) var(--ease-out);
+}
+.cdlg__btn:active { transform: scale(0.97); }
+.cdlg__btn--cancel { background: transparent; color: var(--text-soft); box-shadow: inset 0 0 0 1.5px var(--border); }
+.cdlg__btn--cancel:hover { box-shadow: inset 0 0 0 1.5px var(--text-muted); color: var(--text); }
+.cdlg__btn--danger { background: var(--danger); color: #fff; }
+.cdlg__btn--danger:hover { filter: brightness(0.95); box-shadow: var(--sh-md); }
+.cdlg__btn--brand { background: var(--brand); color: var(--on-brand); }
+.cdlg__btn--brand:hover { background: var(--brand-strong); box-shadow: var(--sh-md); }
+
+@media (prefers-reduced-motion: reduce) {
+  .cdlg__scrim, .cdlg__panel { animation: cdlg-fade 0.15s ease; }
+}

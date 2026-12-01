@@ -1,0 +1,317 @@
+/* =====================================================================
+   HeartReach — Sistema de diseño
+   Identidad: Verde pino (marca) + Coral terracota (acento, "heart")
+   Un solo tema, perfeccionado. Color en OKLCH.
+   ===================================================================== */
+
+:root {
+  /* ---- Marca ---- */
+  --pine-900: oklch(0.26 0.05 162);
+  --pine-800: oklch(0.32 0.06 162);
+  --pine-700: oklch(0.38 0.07 162);   /* brand primario */
+  --pine-600: oklch(0.46 0.08 162);
+  --pine-500: oklch(0.56 0.09 162);
+  --pine-300: oklch(0.74 0.07 162);
+  --pine-100: oklch(0.92 0.035 162);
+  --pine-50:  oklch(0.965 0.018 162);
+
+  /* ---- Acento coral (el "heart") ---- */
+  --coral-700: oklch(0.55 0.16 33);
+  --coral-600: oklch(0.62 0.18 34);   /* acento primario */
+  --coral-500: oklch(0.68 0.18 35);
+  --coral-300: oklch(0.80 0.11 38);
+  --coral-100: oklch(0.92 0.05 40);
+  --coral-50:  oklch(0.965 0.022 42);
+
+  /* ---- Neutrales cálidos (tinta + papel) ---- */
+  --ink:        oklch(0.22 0.012 75);   /* texto principal, casi-negro cálido */
+  --ink-soft:   oklch(0.40 0.012 75);   /* texto secundario */
+  --ink-muted:  oklch(0.55 0.012 75);   /* texto terciario / meta */
+  --paper:      oklch(0.985 0.004 95);  /* fondo, off-white real */
+  --paper-2:    oklch(0.965 0.006 95);  /* fondo alterno */
+  --surface:    oklch(1 0 0);           /* superficies elevadas */
+  --surface-2:  oklch(0.975 0.005 95);  /* hover sutil */
+  --line:       oklch(0.90 0.008 90);   /* bordes */
+  --line-soft:  oklch(0.94 0.006 90);
+
+  /* ---- Roles semánticos ---- */
+  --brand:        var(--pine-700);
+  --brand-strong: var(--pine-800);
+  --brand-tint:   var(--pine-50);
+  --accent:       var(--coral-600);
+  --accent-strong:var(--coral-700);
+  --accent-tint:  var(--coral-50);
+
+  --text:         var(--ink);
+  --text-soft:    var(--ink-soft);
+  --text-muted:   var(--ink-muted);
+  --on-brand:     oklch(0.98 0.01 162);
+  --on-accent:    oklch(0.99 0.01 42);
+
+  --bg:           var(--paper);
+  --bg-alt:       var(--paper-2);
+  --border:       var(--line);
+  --border-soft:  var(--line-soft);
+
+  --success:      oklch(0.58 0.13 150);
+  --success-tint: oklch(0.96 0.03 150);
+  --danger:       oklch(0.57 0.20 27);
+  --danger-tint:  oklch(0.96 0.035 27);
+  --warning:      oklch(0.74 0.15 75);
+  --warning-tint: oklch(0.96 0.04 80);
+
+  /* ---- Tipografía ---- */
+  --font-display: 'Bricolage Grotesque', 'Inter', system-ui, sans-serif;
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  /* Escala tipográfica fluida */
+  --step--1: clamp(0.83rem, 0.80rem + 0.15vw, 0.92rem);
+  --step-0:  clamp(1rem, 0.96rem + 0.2vw, 1.0625rem);
+  --step-1:  clamp(1.2rem, 1.13rem + 0.35vw, 1.4rem);
+  --step-2:  clamp(1.5rem, 1.36rem + 0.7vw, 2rem);
+  --step-3:  clamp(1.85rem, 1.6rem + 1.25vw, 2.75rem);
+  --step-4:  clamp(2.3rem, 1.9rem + 2vw, 3.75rem);
+  --step-5:  clamp(2.9rem, 2.2rem + 3.4vw, 5.25rem);
+
+  /* ---- Espaciado ---- */
+  --space-1: 0.25rem;  --space-2: 0.5rem;   --space-3: 0.75rem;
+  --space-4: 1rem;     --space-5: 1.5rem;   --space-6: 2rem;
+  --space-7: 3rem;     --space-8: 4rem;     --space-9: 6rem;
+  --space-10: 8rem;
+
+  /* ---- Radios (escala única: inputs 10, cards 14-16, pill para tags/botones) ---- */
+  --r-sm: 8px;
+  --r-md: 12px;
+  --r-lg: 16px;
+  --r-pill: 999px;
+
+  /* ---- Sombras (tintadas al verde de marca, no negro puro) ---- */
+  --sh-sm: 0 1px 2px oklch(0.26 0.05 162 / 0.06), 0 1px 3px oklch(0.26 0.05 162 / 0.05);
+  --sh-md: 0 4px 12px oklch(0.26 0.05 162 / 0.08), 0 2px 4px oklch(0.26 0.05 162 / 0.05);
+  --sh-lg: 0 12px 32px oklch(0.26 0.05 162 / 0.10), 0 4px 8px oklch(0.26 0.05 162 / 0.05);
+  --sh-xl: 0 24px 60px oklch(0.26 0.05 162 / 0.14);
+
+  /* ---- Curvas de easing (estilo Emil Kowalski: fuertes, sin built-ins débiles) ---- */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+  --ease-emph: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* Duraciones */
+  --t-press: 130ms;
+  --t-hover: 200ms;
+  --t-pop: 220ms;
+  --t-panel: 380ms;
+
+  /* ---- z-index semántico ---- */
+  --z-base: 0;
+  --z-dropdown: 100;
+  --z-sticky: 200;
+  --z-backdrop: 300;
+  --z-modal: 400;
+  --z-toast: 600;
+  --z-tooltip: 700;
+
+  /* ---- Layout ---- */
+  --maxw: 1240px;
+  --maxw-wide: 1400px;
+  --maxw-prose: 68ch;
+  --nav-h: 72px;
+
+  color-scheme: light;
+
+  /* ====== Capa de compatibilidad (tokens heredados → sistema nuevo).
+     Permite que las vistas aún no rediseñadas se vean correctas.
+     Se irá retirando a medida que cada vista migra. ====== */
+  --primary: var(--brand);
+  --primary-dark: var(--brand-strong);
+  --primary-light: var(--pine-500);
+  --primary-50: var(--pine-50);
+  --primary-100: var(--pine-100);
+  --primary-200: var(--pine-100);
+
+  --accent-dark: var(--accent-strong);
+  --accent-light: var(--coral-300);
+
+  --surface-elevated: var(--surface);
+  --surface-hover: var(--surface-2);
+  --surface-active: var(--bg-alt);
+  --background: var(--bg);
+  --background-alt: var(--bg-alt);
+
+  --text-primary: var(--text);
+  --text-secondary: var(--text-soft);
+  --text-inverse: #ffffff;
+
+  --border-light: var(--border-soft);
+  --border-focus: var(--brand);
+
+  --error: var(--danger);
+  --error-light: var(--danger-tint);
+  --success-light: var(--success-tint);
+  --warning-light: var(--warning-tint);
+
+  --font-heading: var(--font-display);
+
+  --text-xs: 0.75rem; --text-sm: 0.875rem; --text-base: 1rem; --text-lg: 1.125rem;
+  --text-xl: 1.25rem; --text-2xl: 1.5rem; --text-3xl: 1.875rem; --text-4xl: 2.25rem;
+  --text-5xl: 3rem; --text-6xl: 3.75rem; --text-7xl: 4.5rem;
+
+  --space-5b: 1.25rem;
+  --space-8b: 2rem;
+  --space-10: 2.5rem; --space-12: 3rem; --space-16: 4rem; --space-20: 5rem; --space-24: 6rem;
+
+  --radius-sm: var(--r-sm); --radius-md: var(--r-md); --radius-lg: var(--r-lg);
+  --radius-xl: var(--r-lg); --radius-2xl: var(--r-lg); --radius-full: var(--r-pill);
+
+  --shadow-xs: var(--sh-sm); --shadow-sm: var(--sh-sm); --shadow-md: var(--sh-md);
+  --shadow-lg: var(--sh-lg); --shadow-xl: var(--sh-xl); --shadow-2xl: var(--sh-xl);
+  --shadow-glow: 0 0 24px oklch(0.38 0.07 162 / 0.25);
+  --shadow-glow-accent: 0 0 24px oklch(0.62 0.18 34 / 0.3);
+
+  --transition-fast: var(--t-press) var(--ease-out);
+  --transition-base: var(--t-hover) var(--ease-out);
+  --transition-slow: var(--t-panel) var(--ease-out);
+  --transition-spring: var(--t-panel) var(--ease-emph);
+
+  --container-sm: 640px; --container-md: 768px; --container-lg: 1024px;
+  --container-xl: 1240px; --container-2xl: 1400px;
+  --header-height: var(--nav-h);
+}
+
+/* ===== RESET ===== */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html {
+  -webkit-text-size-adjust: 100%;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+/* Lenis controla el scroll; sin smooth nativo para no duplicar */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-stopped { overflow: hidden; }
+
+body {
+  font-family: var(--font-body);
+  font-size: var(--step-0);
+  line-height: 1.6;
+  color: var(--text);
+  background-color: var(--bg);
+  overflow-x: hidden;
+  font-feature-settings: "cv05" 1, "ss01" 1;
+}
+
+img, svg, video { max-width: 100%; display: block; }
+a { color: inherit; text-decoration: none; cursor: pointer; }
+[role="button"], [onclick] { cursor: pointer; }
+button { cursor: pointer; font-family: inherit; border: none; background: none; color: inherit; }
+input, textarea, select { font-family: inherit; font-size: inherit; color: inherit; }
+ul, ol { list-style: none; }
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  line-height: 1.04;
+  letter-spacing: -0.02em;
+  color: var(--text);
+  text-wrap: balance;
+}
+p { text-wrap: pretty; }
+
+/* ===== UTILIDADES ===== */
+.hr-container {
+  width: 100%;
+  max-width: var(--maxw);
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 5vw, 3rem);
+}
+.hr-container--wide { max-width: var(--maxw-wide); }
+
+.hr-eyebrow {
+  font-family: var(--font-mono);
+  font-size: var(--step--1);
+  letter-spacing: 0.04em;
+  color: var(--accent-strong);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.sr-only {
+  position: absolute; width: 1px; height: 1px;
+  padding: 0; margin: -1px; overflow: hidden;
+  clip: rect(0,0,0,0); white-space: nowrap; border: 0;
+}
+
+/* ===== BOTONES (base reutilizable) ===== */
+.hr-btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  gap: var(--space-2);
+  font-weight: 600; font-size: var(--step-0); line-height: 1;
+  padding: 0.85rem 1.4rem;
+  border-radius: var(--r-pill);
+  transition: transform var(--t-press) var(--ease-out),
+              background-color var(--t-hover) var(--ease-out),
+              box-shadow var(--t-hover) var(--ease-out),
+              color var(--t-hover) var(--ease-out);
+  white-space: nowrap;
+}
+.hr-btn:active { transform: scale(0.97); }
+
+.hr-btn--primary { background: var(--brand); color: var(--on-brand); box-shadow: var(--sh-sm); }
+.hr-btn--accent  { background: var(--accent); color: var(--on-accent); box-shadow: var(--sh-sm); }
+.hr-btn--ghost   { background: transparent; color: var(--text); box-shadow: inset 0 0 0 1.5px var(--border); }
+@media (hover: hover) and (pointer: fine) {
+  .hr-btn--primary:hover { background: var(--brand-strong); box-shadow: var(--sh-md); }
+  .hr-btn--accent:hover  { background: var(--accent-strong); box-shadow: var(--sh-md); }
+  .hr-btn--ghost:hover   { box-shadow: inset 0 0 0 1.5px var(--brand); color: var(--brand); }
+}
+
+/* ===== TARJETAS ===== */
+.hr-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  transition: transform var(--t-hover) var(--ease-out),
+              box-shadow var(--t-hover) var(--ease-out),
+              border-color var(--t-hover) var(--ease-out);
+}
+
+/* ===== MOTION PRIMITIVES ===== */
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.7s var(--ease-emph), transform 0.7s var(--ease-emph);
+  will-change: opacity, transform;
+}
+.reveal.is-in { opacity: 1; transform: none; }
+
+@keyframes hr-spin { to { transform: rotate(360deg); } }
+@keyframes hr-pulse-ring {
+  0% { transform: scale(0.8); opacity: 0.6; }
+  100% { transform: scale(2.4); opacity: 0; }
+}
+
+/* ===== SCROLLBAR ===== */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--pine-300); border-radius: var(--r-pill); border: 2px solid var(--bg); }
+::-webkit-scrollbar-thumb:hover { background: var(--pine-500); }
+
+::selection { background: var(--accent); color: var(--on-accent); }
+
+:focus-visible { outline: 2.5px solid var(--accent); outline-offset: 2px; border-radius: var(--r-sm); }
+
+/* ===== MOVIMIENTO REDUCIDO ===== */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .reveal { opacity: 1; transform: none; }
+}

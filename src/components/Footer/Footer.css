@@ -1,0 +1,146 @@
+/* ===== Footer (bloque oscuro pino drenado) ===== */
+.footer {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: var(--pine-900);
+  color: oklch(0.92 0.02 162);
+  padding-top: clamp(3.5rem, 7vw, 6rem);
+  margin-top: var(--space-8);
+}
+.footer::before {
+  /* halo cálido sutil, no glassmorphism decorativo */
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(80% 60% at 85% 0%, oklch(0.62 0.18 34 / 0.16) 0%, transparent 55%),
+    radial-gradient(70% 50% at 0% 10%, oklch(0.46 0.08 162 / 0.35) 0%, transparent 60%);
+  z-index: -1;
+}
+
+.footer__inner {
+  position: relative;
+  max-width: var(--maxw);
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 5vw, 3rem);
+  z-index: 1;
+}
+
+.footer__top {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr 1fr;
+  gap: clamp(2rem, 5vw, 4rem);
+}
+
+.footer__brand { max-width: 38ch; }
+.footer__logo {
+  width: 48px; height: 48px;
+  border-radius: 14px;
+  display: grid; place-items: center;
+  background: var(--accent);
+  margin-bottom: 1rem;
+}
+.footer__logo-icon { color: var(--on-accent); font-size: 1.25rem; }
+.footer__brand-name {
+  display: block;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.5rem;
+  letter-spacing: -0.02em;
+  color: #fff;
+  margin-bottom: 0.6rem;
+}
+.footer__brand-desc {
+  color: oklch(0.82 0.03 162);
+  line-height: 1.6;
+  font-size: var(--step-0);
+}
+
+.footer__heading {
+  font-family: var(--font-mono);
+  font-size: var(--step--1);
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: var(--coral-300);
+  margin-bottom: 1.1rem;
+}
+.footer__nav-links { display: flex; flex-direction: column; gap: 0.7rem; }
+.footer__link {
+  color: oklch(0.86 0.02 162);
+  font-size: var(--step-0);
+  width: fit-content;
+  cursor: pointer;
+  transition: color var(--t-hover) var(--ease-out), transform var(--t-hover) var(--ease-out);
+}
+@media (hover: hover) and (pointer: fine) {
+  .footer__link:hover { color: #fff; transform: translateX(3px); }
+}
+
+.footer__contact { display: flex; flex-direction: column; gap: 0.7rem; }
+.footer__contact p {
+  display: flex; align-items: center; gap: 0.6rem;
+  color: oklch(0.86 0.02 162);
+  font-size: var(--step-0);
+}
+.footer__contact-icon { color: var(--coral-300); font-size: 0.9rem; }
+
+.footer__divider {
+  height: 1px;
+  background: oklch(0.92 0.02 162 / 0.14);
+  margin: clamp(2.5rem, 5vw, 4rem) 0 1.5rem;
+}
+
+.footer__bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  padding-bottom: clamp(7rem, 16vw, 12rem);
+}
+.footer__copyright { color: oklch(0.74 0.02 162); font-size: var(--step--1); }
+
+.footer__social { display: flex; gap: 0.6rem; }
+.footer__social-link {
+  width: 40px; height: 40px;
+  display: grid; place-items: center;
+  border-radius: 50%;
+  color: oklch(0.9 0.02 162);
+  background: oklch(0.92 0.02 162 / 0.08);
+  border: 1px solid oklch(0.92 0.02 162 / 0.12);
+  transition: background var(--t-hover) var(--ease-out),
+              color var(--t-hover) var(--ease-out),
+              transform var(--t-press) var(--ease-out);
+}
+.footer__social-link:active { transform: scale(0.94); }
+@media (hover: hover) and (pointer: fine) {
+  .footer__social-link:hover { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+}
+
+/* Texto gigante al fondo */
+.footer__bg-text {
+  position: absolute;
+  left: 50%;
+  bottom: clamp(-1.5rem, -2vw, -0.5rem);
+  transform: translateX(-50%);
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(4rem, 19vw, 17rem);
+  line-height: 0.8;
+  letter-spacing: -0.04em;
+  white-space: nowrap;
+  color: transparent;
+  -webkit-text-stroke: 1.5px oklch(0.92 0.02 162 / 0.10);
+  pointer-events: none;
+  user-select: none;
+  z-index: 0;
+}
+
+@media (max-width: 760px) {
+  .footer__top { grid-template-columns: 1fr 1fr; }
+  .footer__brand { grid-column: 1 / -1; max-width: none; }
+}
+@media (max-width: 460px) {
+  .footer__top { grid-template-columns: 1fr; }
+}

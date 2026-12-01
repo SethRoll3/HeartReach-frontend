@@ -1,0 +1,29 @@
+/* ===================== 404 ===================== */
+.nf { min-height: 100vh; background: var(--bg); display: flex; flex-direction: column; }
+.nf__main {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  position: relative;
+  overflow: hidden;
+}
+.nf__main::before {
+  content: ""; position: absolute; inset: 0;
+  background:
+    radial-gradient(60% 60% at 50% 0%, var(--brand-tint) 0%, transparent 60%),
+    radial-gradient(40% 50% at 85% 90%, var(--coral-50) 0%, transparent 60%);
+}
+.nf__inner { position: relative; text-align: center; padding-block: clamp(3rem, 8vw, 6rem); }
+.nf__kicker { justify-content: center; margin-bottom: 1rem; }
+.nf__code {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(6rem, 22vw, 13rem);
+  line-height: 0.85;
+  letter-spacing: -0.05em;
+  color: var(--brand);
+}
+.nf__code span { color: var(--accent); }
+.nf__title { font-size: var(--step-3); letter-spacing: -0.03em; margin: 0.5rem 0 0.75rem; }
+.nf__text { color: var(--text-soft); font-size: var(--step-1); max-width: 48ch; margin: 0 auto 2rem; }
+.nf__cta { display: flex; flex-wrap: wrap; gap: 0.85rem; justify-content: center; }

@@ -1,0 +1,64 @@
+/* ===== Botón flotante de chat ===== */
+.chat-fab {
+  position: fixed;
+  right: clamp(1rem, 3vw, 1.75rem);
+  bottom: clamp(1rem, 3vw, 1.75rem);
+  z-index: var(--z-sticky);
+
+  display: inline-flex;
+  align-items: center;
+  gap: 0;
+  height: 56px;
+  padding: 0 16px;
+
+  background: var(--brand);
+  color: var(--on-brand);
+  border-radius: var(--r-pill);
+  box-shadow: var(--sh-lg);
+
+  transition: gap var(--t-pop) var(--ease-out),
+              padding var(--t-pop) var(--ease-out),
+              background var(--t-hover) var(--ease-out),
+              transform var(--t-press) var(--ease-out),
+              box-shadow var(--t-hover) var(--ease-out);
+}
+.chat-fab:active { transform: scale(0.95); }
+
+.chat-fab__icon { font-size: 1.4rem; flex-shrink: 0; }
+
+.chat-fab__label {
+  max-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  font-weight: 600;
+  font-size: var(--step-0);
+  opacity: 0;
+  transition: max-width var(--t-pop) var(--ease-out), opacity var(--t-pop) var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .chat-fab:hover {
+    background: var(--brand-strong);
+    gap: 10px;
+    box-shadow: var(--sh-xl);
+  }
+  .chat-fab:hover .chat-fab__label { max-width: 120px; opacity: 1; }
+}
+
+/* Anillo de pulso (estado "disponible") */
+.chat-fab__pulse {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--r-pill);
+  background: var(--brand);
+  z-index: -1;
+  animation: chat-pulse 2.6s var(--ease-out) infinite;
+}
+@keyframes chat-pulse {
+  0% { transform: scale(1); opacity: 0.5; }
+  70%, 100% { transform: scale(1.35); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chat-fab__pulse { display: none; }
+}

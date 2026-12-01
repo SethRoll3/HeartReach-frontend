@@ -1,0 +1,32 @@
+.back-to-top {
+  position: fixed;
+  right: clamp(1rem, 3vw, 1.75rem);
+  /* por encima del chat-fab (56px alto + ~1.75rem de separación) */
+  bottom: calc(clamp(1rem, 3vw, 1.75rem) + 56px + 0.75rem);
+  z-index: var(--z-sticky);
+
+  width: 46px; height: 46px;
+  display: grid; place-items: center;
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--brand);
+  border: 1px solid var(--border);
+  box-shadow: var(--sh-md);
+
+  opacity: 0;
+  transform: translateY(12px) scale(0.9);
+  pointer-events: none;
+  transition: opacity var(--t-pop) var(--ease-out),
+              transform var(--t-pop) var(--ease-out),
+              background var(--t-hover) var(--ease-out),
+              color var(--t-hover) var(--ease-out);
+}
+.back-to-top.is-visible { opacity: 1; transform: none; pointer-events: auto; }
+.back-to-top:active { transform: scale(0.92); }
+@media (hover: hover) and (pointer: fine) {
+  .back-to-top:hover { background: var(--brand); color: var(--on-brand); border-color: var(--brand); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .back-to-top { transition: opacity 0.2s ease; transform: none; }
+  .back-to-top.is-visible { transform: none; }
+}

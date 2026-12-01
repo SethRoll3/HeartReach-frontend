@@ -1,0 +1,60 @@
+/* ===================== Skeleton ===================== */
+.sk {
+  display: block;
+  background: var(--bg-alt);
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--r-sm);
+}
+.sk::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    oklch(0.38 0.07 162 / 0.07) 50%,
+    transparent 100%
+  );
+  animation: sk-shimmer 1.4s var(--ease-in-out) infinite;
+}
+.sk--text { border-radius: 5px; height: 12px; }
+.sk--circle { border-radius: 50%; }
+.sk--pill { border-radius: var(--r-pill); }
+
+@keyframes sk-shimmer { 100% { transform: translateX(100%); } }
+
+/* Tarjeta de listado */
+.sk-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: clamp(1rem, 2.5vw, 1.5rem);
+  padding-bottom: clamp(3rem, 6vw, 5rem);
+}
+.sk-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  overflow: hidden;
+}
+.sk-card__media { aspect-ratio: 16/10; border-radius: 0; }
+.sk-card__body { display: flex; flex-direction: column; gap: 0.6rem; padding: 1.1rem 1.25rem 1.3rem; }
+
+/* Fila de usuario */
+.sk-user {
+  display: flex; align-items: center; gap: 1rem;
+  padding: 1.25rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+}
+.sk-user__info { flex: 1; display: flex; flex-direction: column; gap: 0.5rem; }
+
+/* Contacto chat */
+.sk-contact { display: flex; align-items: center; gap: 0.75rem; padding: 0.7rem 0.75rem; }
+.sk-contact__info { flex: 1; display: flex; flex-direction: column; gap: 0.45rem; }
+
+@media (prefers-reduced-motion: reduce) {
+  .sk::after { animation: none; }
+}
