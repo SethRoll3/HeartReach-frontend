@@ -9,7 +9,7 @@ export const Footer = () => {
     const socialLinks = [
         { icon: <FaTwitter />, href: 'https://twitter.com', label: 'Twitter' },
         { icon: <FaLinkedinIn />, href: 'https://linkedin.com', label: 'LinkedIn' },
-        { icon: <FaGithub />, href: 'https://github.com/Gauvago-LosGauchitos/HeartReach-frontend', label: 'GitHub' },
+        { icon: <FaGithub />, href: 'https://github.com/SethRoll3/HeartReach-frontend', label: 'GitHub' },
         { icon: <FaEnvelope />, href: 'mailto:heartreach@gmail.com', label: 'Email' },
     ];
 

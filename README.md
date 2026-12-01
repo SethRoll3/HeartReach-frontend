@@ -14,6 +14,8 @@
   <img src="https://img.shields.io/badge/Leaflet-1.9-3F7D69?style=for-the-badge&logo=leaflet&logoColor=white" alt="Leaflet" />
   <img src="https://img.shields.io/badge/Socket.IO-4.7-1F4D3F?style=for-the-badge&logo=socketdotio&logoColor=white" alt="Socket.IO" />
   <img src="https://img.shields.io/badge/Build-passing-2E8B57?style=for-the-badge&logo=checkmarx&logoColor=white" alt="Build passing" />
+  <br /><br />
+  <a href="https://github.com/SethRoll3/HeartReach-frontend"><img src="https://img.shields.io/badge/Repositorio-GitHub-181717?style=flat-square&logo=github&logoColor=white" alt="Repositorio en GitHub" /></a>
 </div>
 
 <h3 align="center">Una interfaz cálida y editorial para encontrar voluntariados de un día cerca de ti.</h3>
@@ -415,7 +417,7 @@ vendor-chat      40.16 kB │ gzip: 12.60 kB
 ### 1 · Clonar e instalar
 
 ```bash
-git clone -b dev git@github.com:Gauvago-LosGauchitos/HeartReach-frontend.git
+git clone https://github.com/SethRoll3/HeartReach-frontend.git
 cd HeartReach-frontend
 npm install
 ```
