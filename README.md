@@ -61,7 +61,7 @@ El resultado es una experiencia que se siente más cercana a una revista que a u
 
 | | |
 | :-- | :-- |
-| **17 rutas** | 6 públicas, 7 con sesión, 2 de asociación y 2 de administración. |
+| **17 rutas** | 6 públicas, 6 con sesión, 2 de asociación, 2 de administración y 1 página 404. |
 | **8 hooks de dominio** | Autenticación, voluntariados, organizaciones, solicitudes, admin, búsqueda y chat. |
 | **79 archivos** en `src/` | Aproximadamente **8.900 líneas** entre JSX, JS y CSS. |
 | **Build de producción** | **593 módulos** transformados en ~3,2 s. |
@@ -411,7 +411,7 @@ vendor-chat      40.16 kB │ gzip: 12.60 kB
 | :-- | :-- |
 | Node.js | **20 LTS o superior** |
 | npm | 10+ |
-| Backend de HeartReach | Corriendo en `http://localhost:2690` |
+| Backend de HeartReach | [Repositorio](https://github.com/SethRoll3/HeartReach-backend) corriendo en `http://localhost:2690` |
 | MongoDB | Activo (lo usa el backend) |
 
 ### 1 · Clonar e instalar
